@@ -189,7 +189,11 @@ Nome do site, busca (atalho `/`), índice de regiões, "Viajar sozinho". Nada al
 
 ## Campus 3D
 
-As 116 universidades têm um campus 3D leve, gerado do OpenStreetMap (9 KB compactados cada, em média). Onde o mapa tinha poucos prédios, os contornos vêm da base por satélite da Microsoft. Alturas sem registro e árvores são aproximadas. Clicar em um prédio leva a câmera até ele.
+As 116 universidades têm um campus 3D leve e inteiro, gerado do OpenStreetMap (13 KB compactados cada, em média; 75 KB o maior). O limite é o contorno do campus no mapa; UFV e UFAM não têm contorno registrado, e o delas foi traçado à mão sobre ruas, mata e prédios. Prédios que faltam no mapa vêm da base por satélite da Microsoft. Alturas sem registro e árvores são aproximadas. Cada universidade mostra um campus (ou um conjunto vizinho, como em Niterói e Sobral), não todas as unidades.
+
+Arrastar move o terreno, como no Google Earth: o ponto agarrado fica embaixo do cursor. Botão direito, Shift ou Ctrl com arrasto giram e inclinam; a roda aproxima do cursor; dois dedos aproximam, giram e inclinam. Clicar em um prédio leva a câmera até ele.
+
+Para refazer: `tools/9a-area.mjs` baixa a área completa, `tools/9b-satelite.mjs` busca os contornos por satélite e `tools/9-campus.mjs` gera os arquivos.
 
 A UnB tem também uma maquete detalhada do Instituto Central de Ciências. Novas maquetes detalhadas estão suspensas por enquanto.
 

@@ -1,0 +1,5 @@
+// fila educada para o Overpass: um pedido por vez em cada servidor, com pausa; servidor que falha descansa
+const H=['https://maps.mail.ru/osm/tools/overpass/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter'], esp=ms=>new Promise(r=>setTimeout(r,ms));
+export async function fila(T, faz, limite=50000, falhou){ const F=T.slice(), t0=Date.now(); let ok=0;
+  await Promise.all(H.map(async h=>{let mal=0; while(F.length&&Date.now()-t0<limite&&mal<12){const x=F.shift(); try{const r=await fetch(h,{method:'POST',headers:{'User-Agent':'atlas-universidades/1.0 (mapa educativo)','Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(x.q),signal:AbortSignal.timeout(30000)}); if(!r.ok)throw new Error(r.status); const j=await r.json(); if(j.remark)throw new Error(j.remark.slice(0,60)); faz(x,j); ok++; mal=0; await esp(1100)}catch(e){const z=/504|timeout|remark|timed/i.test(e.message)&&falhou?.(x);if(z)F.unshift(...z);else F.push(x);mal++;if(process.env.VER)console.log(' ',h.slice(8,30),e.message);await esp(Math.min(20000,2500*mal))}}}));
+  return {ok,falta:F.length,seg:((Date.now()-t0)/1000)|0}; }

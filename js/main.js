@@ -41,6 +41,7 @@ function semMapa() {
   const p = $('#painel'), palco = new Palco({ leve: true, calmo: true, sem3d: true }), abre = i => { palco.abre(U[i].s.toLowerCase()); $('.miolo').innerHTML = conteudo(U[i]); $('.vizinhas').hidden = true; p.hidden = false; requestAnimationFrame(() => p.classList.add('aberto')); $('.fechar', p).focus(); };
   const fecha = () => { palco.fecha(); p.classList.remove('aberto'); setTimeout(() => p.hidden = true, 500); };
   L.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) abre(+b.dataset.i); }); $('.fechar', p).addEventListener('click', fecha); addEventListener('keydown', e => e.key === 'Escape' && fecha()); montaBusca(U, abre);
+  const doLink = () => { const s = location.hash.replace(/^#\/?/, '').toLowerCase(), i = U.findIndex(u => u.s.toLowerCase() === s); if (i >= 0) abre(i); else if (!p.hidden) fecha(); }; addEventListener('hashchange', doLink); doLink();
 }
 
 async function iniciar() {

@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>Prova dos campus</title>
+<!-- Ferramenta de revisão: desenha vários campus lado a lado. Uso: tools/prova.html?ids=ufsc,ufmg&k=0 (k = parada) -->
+<style>body{margin:0;background:#fdfbf7;font:15px/1.2 sans-serif;color:#3f3128}#g{display:grid;grid-template-columns:repeat(var(--c,4),1fr);gap:4px}figure{margin:0;position:relative}figure img{display:block;width:100%}figcaption{position:absolute;left:6px;top:5px;background:#fffc;padding:2px 6px;border-radius:4px}#t{position:fixed;left:-3000px;width:640px;height:640px}</style>
+<script type="importmap">{"imports":{"three":"../vendor/three.module.min.js"}}</script>
+<div id="g"></div><p id="e">desenhando</p><canvas id="t"></canvas>
+<script type="module">
+const q = new URLSearchParams(location.search), ids = q.get('ids').split(','), k = +(q.get('k') || 0), pasta = q.get('p') || '../data/campus'; document.documentElement.style.setProperty('--c', q.get('c') || 4);
+const [{ Maquete }, { campus }] = await Promise.all([import('../js/maquetes/cena.js'), import('../js/maquetes/campus.js')]); const t = document.querySelector('#t'), M = new Maquete(t, { calmo: true, leve: q.has('leve') });
+const lado = +(q.get('l') || 640); (M.tamanho || M.mede).call(M, lado, lado, 0); window.__erros = [];
+for (const id of ids) { try { const g = await M.carrega(id, m => campus(m, `${pasta}/${id}.json`, {})); if (k && g.nomes[k - 1]) M.vista(M.vistaDe(g.nomes[k - 1].p), 0); M.sombra = 3; for (let i = 0; i < 3; i++) { M.sujo = 2; M.sombra = 2; M.quadro ? M.quadro(.05) : 0; } M.desenha(); const f = document.createElement('figure'), i = new Image(); { const p = document.createElement('canvas'); p.width = t.width; p.height = t.height; const x = p.getContext('2d'); x.fillStyle = '#fdfbf7'; x.fillRect(0, 0, p.width, p.height); x.drawImage(t, 0, 0); i.src = p.toDataURL('image/jpeg', .85); } const c = document.createElement('figcaption'); c.textContent = `${id} · ${g.predios.filter(p => p.cp).length}/${g.predios.length}${k && g.nomes[k - 1] ? ' · ' + g.nomes[k - 1].t : ''}`; f.append(i, c); document.querySelector('#g').append(f); await i.decode(); } catch (e) { __erros.push(id + ': ' + e.message); } }
+document.title = 'pronto ' + ids.length; document.querySelector('#e').textContent = 'fim ' + __erros.join(' ; ');
+</script>

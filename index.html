@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atlas das Universidades Públicas do Brasil</title>
+<meta name="description" content="Um mapa em relevo com as 116 universidades públicas do Brasil. Busque a sua ou atravesse o país do Oiapoque ao Chuí.">
+<link rel="canonical" href="https://xpedrol.github.io/atlas-universidades/">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://xpedrol.github.io/atlas-universidades/">
+<meta property="og:title" content="Atlas das Universidades Públicas do Brasil"><meta property="og:description" content="Um mapa em relevo com as 116 universidades públicas do Brasil, com o campus de cada uma em 3D.">
+<meta property="og:image" content="https://xpedrol.github.io/atlas-universidades/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Mapa do Brasil em relevo com as universidades públicas marcadas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FDFBF7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FDFBF7'/%3E%3Cpath d='M16 27V14' stroke='%2343352A' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='10' r='6' fill='%23BF4152'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Libre+Caslon+Text:ital@1&family=Marcellus&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+<link rel="preload" as="fetch" href="relevo/base.webp" crossorigin>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body data-cena="carregando">
+<canvas id="mapa" aria-hidden="true"></canvas>
+<canvas id="nomes" aria-hidden="true"></canvas>
+<div id="pinos" role="group" aria-label="Universidades no mapa"></div>
+
+<div id="carga" role="status"><svg aria-hidden="true"></svg><p><span id="carga-n">0</span>%<span class="sr"> do mapa carregado</span></p></div>
+
+<header class="topo">
+  <a class="marca" href="#/">Atlas das Universidades Públicas</a>
+</header>
+
+<div class="busca" role="search">
+  <label class="sr" for="campo">Buscar universidade por nome, sigla ou cidade</label>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+  <input id="campo" type="text" inputmode="search" enterkeyhint="go" autocomplete="off" spellcheck="false" placeholder="Busque por nome, sigla ou cidade" role="combobox" aria-expanded="false" aria-controls="achados" aria-autocomplete="list">
+  <button type="button" class="limpar" aria-label="Limpar a busca" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <ul id="achados" role="listbox" aria-label="Universidades encontradas" hidden></ul>
+</div>
+
+<main>
+  <section class="cena abertura" aria-labelledby="titulo">
+    <h1 id="titulo"><span class="linha"><span>Do Oiapoque</span></span> <span class="linha"><span>ao Chuí</span></span></h1>
+    <p class="linha"><span>Uma viagem pelas 116 universidades públicas do Brasil.</span></p>
+    <button type="button" class="comecar">Role para começar a viagem</button>
+  </section>
+
+  <section class="cena escala" aria-label="O tamanho da rede pública">
+    <dl>
+      <div><dd data-conta="116">116</dd><dt>universidades públicas</dt></div>
+      <div><dd data-conta="1.7" data-casas="1" data-fim=" milhão">1,7 milhão</dd><dt>de estudantes de graduação</dt></div>
+      <div><dd data-conta="150" data-fim=" mil">150 mil</dd><dt>professores</dt></div>
+    </dl>
+    <p class="fonte">Censo da Educação Superior 2025, INEP</p>
+  </section>
+
+  <section class="cena ficha" aria-live="polite" aria-atomic="true">
+    <h2 class="linha sigla"><span></span></h2>
+    <p class="linha nome"><span></span></p>
+    <p class="linha cidade"><span></span></p>
+    <button type="button" class="botao abrir">Abrir a universidade</button>
+  </section>
+
+  <section class="cena chegada" aria-label="Fim da viagem">
+    <h2><span class="linha"><span>Você atravessou</span></span> <span class="linha"><span>o Brasil</span></span></h2>
+    <p class="linha"><span>116 universidades, 26 estados e o Distrito Federal.</span></p>
+    <div class="acoes"><button type="button" class="botao denovo">Ver a viagem de novo</button><button type="button" class="botao leve fontes-abrir">Fontes e créditos</button></div>
+  </section>
+</main>
+
+<nav class="guia" aria-label="Viagem">
+  <button type="button" class="onde" aria-expanded="false" aria-controls="indice"><span class="regiao">Norte</span><span class="estado">Amapá</span><span class="barra"><i></i></span></button>
+  <button type="button" class="sozinho" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="tocar" d="M8 5.5v13l10.5-6.5z"/><path class="pausar" d="M8 5.5v13M16 5.5v13"/></svg><span>Viajar sozinho</span></button>
+  <button type="button" class="inteiro"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ida" d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/><path class="vinda" d="M9.5 6 4 11.5 9.5 17M4.5 11.5H15a5 5 0 0 1 0 10h-2"/></svg><span>Mapa inteiro</span></button>
+</nav>
+
+<div class="tipos" role="group" aria-label="Mostrar no mapa"></div>
+<div class="lupa" role="group" aria-label="Aproximar o mapa"><button type="button" data-z=".55" aria-label="Aproximar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" data-z="1.8" aria-label="Afastar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div>
+
+<div id="indice" class="folha" hidden>
+  <h2 class="sr">Ir para um estado</h2><div class="regioes"></div>
+  <button type="button" class="fontes-abrir">Fontes e créditos</button>
+</div>
+
+<section id="palco" aria-label="Maquete e fotos" hidden>
+  <div class="palco-tela"><canvas aria-hidden="true"></canvas><div class="palco-fotos"></div><div class="palco-nomes" aria-hidden="true"></div></div>
+  <div class="placa">
+    <div class="txt" aria-live="polite"></div>
+    <div class="barra-palco">
+      <div class="modos" role="group" aria-label="O que mostrar"></div>
+      <div class="passos"><button type="button" class="passo volta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button><button type="button" class="conta" disabled></button><button type="button" class="passo segue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button></div>
+    </div>
+  </div>
+  <p class="dica" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12c0-2.2 3.6-4 8-4s8 1.8 8 4-3.6 4-8 4M12 16l3-2.6M12 16l3 2.6"/></svg><span>Arraste para girar, <span class="so-mouse">clique</span><span class="so-toque">toque</span> em um prédio</span></p>
+</section>
+
+<aside id="painel" role="dialog" aria-modal="false" aria-labelledby="p-sigla" hidden>
+  <button type="button" class="fechar" aria-label="Fechar e voltar ao mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  <div class="miolo"></div>
+  <div class="vizinhas"><button type="button" class="ant"></button><button type="button" class="prox"></button></div>
+</aside>
+
+<dialog id="fontes">
+  <form method="dialog"><button class="fechar" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></form>
+  <h2>Fontes e créditos</h2>
+  <p>Estudantes, professores, titulação e cursos: Censo da Educação Superior 2025, INEP. Contam só graduação.</p>
+  <p>Posição dos campi: Wikidata e OpenStreetMap, conferidas com o endereço declarado ao INEP. O ponto marca o campus principal ou a reitoria.</p>
+  <p>Relevo: Terrain Tiles, da Mapzen, hospedado pela AWS. Altura exagerada para facilitar a leitura.</p>
+  <p>Rios, costa, estradas e cidades: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© colaboradores do OpenStreetMap</a>, via OpenFreeMap e OpenMapTiles. Limites dos estados: IBGE.</p>
+  <p>Maquetes e campi em 3D: plantas do <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> e, onde faltavam prédios, contornos por satélite do <a href="https://github.com/microsoft/GlobalMLBuildingFootprints" target="_blank" rel="noopener">Global ML Building Footprints</a>, da Microsoft. As duas bases têm licença ODbL. Alturas sem registro, janelas e árvores são aproximadas.</p>
+  <p>Fotos: Wikimedia Commons, com autor e licença ao lado de cada imagem.</p>
+  <p>Projeto independente, sem vínculo com o MEC ou com as universidades.</p>
+</dialog>
+
+<section id="lista" hidden></section>
+<div id="trilho" aria-hidden="true"></div>
+<noscript><p class="semjs">Este mapa precisa de JavaScript para funcionar.</p></noscript>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

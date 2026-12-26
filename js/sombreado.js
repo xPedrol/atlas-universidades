@@ -123,13 +123,15 @@ void main(){
 }`;
 export const fragRota = /* glsl */`
 precision highp float; in float vLado, vRota, vKm; out vec4 cor;
-uniform float uLarg, uRota, uD, uDpr, uFio, uRevela, uVeuF; uniform vec4 uVeu; uniform vec2 uRes; uniform vec3 uCanto;
+uniform float uLarg, uRota, uLivre, uD, uDpr, uFio, uRevela, uVeuF; uniform vec4 uVeu; uniform vec2 uRes; uniform vec3 uCanto;
 float pontos(float k){ float g=fwidth(k); vec2 q=vec2((fract(k)-.5)/max(g,1e-6), vLado*uLarg); return (1.-smoothstep(uFio*.78-.6,uFio*.78+.6,length(q)))*(1.-smoothstep(.10,.22,g)); }
+float tracos(float k){ float g=fwidth(k); return (1.-smoothstep(.27-g,.27+g,abs(fract(k)-.5)))*(1.-smoothstep(.2,.45,g)); } // visão livre: traços
 void main(){
   float l=abs(vLado)*uLarg, cheia=1.-smoothstep(uFio-.6,uFio+.6,l), halo=1.-smoothstep(uFio+uDpr*.8,uFio+uDpr*2.4,l);
   float e=log2(uD*.0105), ei=floor(e), f=smoothstep(.35,.85,e-ei), p=mix(pontos(vKm/exp2(ei)),pontos(vKm/exp2(ei+1.)),f);
   float feito=1.-smoothstep(uRota-.0005,uRota+.0005,vRota);
   vec3 P=vec3(.749,.255,.322); vec4 a=vec4(mix(vec3(.992,.984,.969),P,cheia),max(cheia,halo*.75)), b=vec4(P,p*.95);
-  cor=mix(b,a,feito); vec2 s=gl_FragCoord.xy/uRes; float v=1.-smoothstep(.42,1.,length((s-uVeu.xy)/uVeu.zw));
+  float e2=log2(uD*.021), i2=floor(e2), t=mix(tracos(vKm/exp2(i2)),tracos(vKm/exp2(i2+1.)),smoothstep(.35,.85,e2-i2)); vec4 r=vec4(.60,.36,.30,t*(1.-smoothstep(uFio*.8-.6,uFio*.8+.6,l))*.62);
+  cor=mix(mix(b,a,feito),r,uLivre); vec2 s=gl_FragCoord.xy/uRes; float v=1.-smoothstep(.42,1.,length((s-uVeu.xy)/uVeu.zw));
   float topo=smoothstep(.875,.97,s.y), canto=1.-smoothstep(.30,1.,length((s-vec2(.03,.03))/uCanto.xy)); cor.a*=uRevela*(1.-v*uVeuF)*(1.-max(topo,canto)*.93*uCanto.z); if(cor.a<.004) discard;
 }`;

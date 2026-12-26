@@ -15,7 +15,7 @@ export function criaRota(paradas, relevo) {
     }
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('tang', new THREE.Float32BufferAttribute(tan, 2)); g.setAttribute('info', new THREE.Float32BufferAttribute(info, 3)); g.setIndex(idx);
-  const u = { ...relevo.u, uLarg: { value: 4 }, uFio: { value: 1.5 }, uDpr: { value: 1 }, uRota: { value: 0 } };
+  const u = { ...relevo.u, uLarg: { value: 4 }, uFio: { value: 1.5 }, uDpr: { value: 1 }, uRota: { value: 0 }, uLivre: { value: 0 } };
   const m = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: u, vertexShader: vertRota, fragmentShader: fragRota, transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide });
   const malha = new THREE.Mesh(g, m); malha.frustumCulled = false; malha.matrixAutoUpdate = false; malha.renderOrder = 2;
   return { malha, u };

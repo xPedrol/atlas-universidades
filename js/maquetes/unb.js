@@ -51,7 +51,7 @@ export default async M => {
   const corpo = M.malha(m.geo(), 'obra'), cx = x.malha(M), cal = M.malha(g.geo(), 'chao'); corpo.userData.alto = true; cal.renderOrder = -4; C.obj.add(cal, corpo, cx, plantas(M, F, 9, [[...meio, 75]]));
   const volta = [...[...Array(60)].map((_, i) => lugar(S * i / 59, 0)), ...[...Array(60)].map((_, i) => lugar(S * (1 - i / 59), LARG))]; { let s = 0; volta.forEach((a, i) => { const b = volta[(i + 1) % 120]; s += a[0] * b[1] - b[0] * a[1]; }); if (s < 0) volta.reverse(); }
   const xs = volta.map(p => p[0]), ys = volta.map(p => p[1]), icc = { r: volta, H: H + .6, c: lugar(S * .5, 37), A: S * LARG, cp: 1, cx: [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)] };
-  return { ...C, perto: 45, predios: C.predios.concat(icc), nomes: [{ t: 'Instituto Central de Ciências', p: icc }, ...C.nomes], vistas: [
+  return { ...C, perto: 45, predios: C.predios.concat(icc), nomes: [{ t: 'Instituto Central de Ciências', p: icc }, ...C.nomes], vistas: [...(C.masc ? [C.vistas[0]] : []),
     { p: [6, -78], az: -41, inc: 29, D: 700, alto: 1.35 },
     { p: [...meio, 3.4], az: frente(S * .60) + 180, inc: 7, D: 54, bal: 3, alto: 1 },
     { p: [...fach, 5], az: 62, inc: 15, D: 130, giro: .7, alto: 1.1 } ] };

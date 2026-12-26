@@ -179,11 +179,11 @@ Nome do site, busca (atalho `/`), índice de regiões, "Viajar sozinho". Nada al
 | Divisas dos estados | IBGE | No site. |
 | Cidades, rios e estradas | OpenStreetMap | No site, com o crédito exigido. |
 | Prédios dos campi | OpenStreetMap | Testado em 8 campi. Todos têm prédios mapeados; altura real, quase só UnB e USP. |
-| Fotos | Wikimedia Commons | Teste parcial: 4 de 8 buscas responderam. |
+| Fotos | Wikimedia Commons | No site em 77 universidades, com autor e licença em cada foto. |
 
 **Sobre uma API de cada universidade:** não recomendo. Não há padrão entre elas, e os números não seriam comparáveis. O censo do INEP cobre todas com o mesmo critério. O número de estudantes fica salvo no site (muda uma vez por ano) e a produção científica vem ao vivo, com cópia salva caso a API falhe.
 
-**Fotos:** só com licença livre e autor creditado, com 1.920 px ou mais. A escolha é manual, porque a busca traz logotipos e eventos misturados. A cobertura das 116 ainda não está garantida.
+**Fotos:** só com licença livre e autor creditado, com 1.920 px ou mais. A escolha é manual, porque a busca traz logotipos e eventos misturados. As demais dependem de haver foto livre em alta; sem foto, a tela mostra só o campus 3D.
 
 **Universidades novas:** a Federal Indígena e a Federal do Esporte foram criadas por lei em 2026 e ainda não estão no censo. Proposta: pontos vazados, "em implantação", fora da conta das 116.
 
@@ -215,4 +215,4 @@ A UnB tem também uma maquete detalhada do Instituto Central de Ciências. Novas
 
 1. **O mapa:** abertura, relevo, 116 pontos, busca e viagem. Pronto.
 2. **Campus 3D leve para as 116.** Pronto.
-3. **Fotos em alta para todas**, com licença livre e autor creditado. A UFV já tem; faltam as demais.
+3. **Fotos em alta para todas**, com licença livre e autor creditado. Feito em 77; as outras aguardam foto livre.

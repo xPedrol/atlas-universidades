@@ -152,6 +152,7 @@ body[data-cena=geral]:not(.painel) :is(.lupa,.tipos){opacity:1;visibility:visibl
 .miolo .origem{font-size:max(15px,1rem);color:var(--tinta-3);margin-top:1.8rem;line-height:1.5}
 .vizinhas{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--fio)}.vizinhas button{padding:max(12px,1.15rem) max(26px,4.4rem);text-align:left;font-size:var(--t-peq);line-height:1.3;color:var(--tinta-3)}.vizinhas button+button{text-align:right;border-left:1px solid var(--fio)}
 .vizinhas b{display:block;font:400 max(20px,1.7rem)/1.2 var(--romana);color:var(--tinta)}.vizinhas button:hover{background:var(--papel-2)}.vizinhas button:disabled{visibility:hidden}
+@media (max-width:1100px){.vizinhas span{display:none}}
 body.painel :is(.guia,.ficha,.busca,.cena){opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 
 /* palco: maquete ou fotos, à esquerda do painel */

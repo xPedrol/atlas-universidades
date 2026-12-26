@@ -94,7 +94,7 @@ async function iniciar() {
   const painel = $('#painel'), miolo = $('.miolo'), rotulo = i => U[i] ? `<b>${U[i].s}</b><span>${U[i].m}, ${U[i].uf}</span>` : ''; let volta = null;
   const ajusta = (el, max) => { el.style.transform = ''; const w = el.scrollWidth || el.offsetWidth; if (w > max) el.style.transform = `scale(${(max / w).toFixed(3)})`; };
   function abrir(i, { historia = true } = {}) {
-    para(); fechaIndice(); const jaAberto = S.painel >= 0; if (S.painel === i) return; if (!jaAberto) volta = document.activeElement; S.painel = i; if (geral.a) { geral.pausa = true; geral.a.rota = i; } vaiQ(V.meioParada(i)); lenis?.stop(); document.documentElement.style.overflow = 'hidden'; transita(); const dur = S.tr?.dur ?? 0;
+    para(); fechaIndice(); const jaAberto = S.painel >= 0; if (S.painel === i) return; if (!jaAberto) volta = document.activeElement; S.painel = i; if (geral.a) { geral.pausa = true; geral.a.rota = i; if (S.doInicio) { S.doInicio = false; rotulaInteiro('Voltar', 'à viagem'); } } vaiQ(V.meioParada(i)); lenis?.stop(); document.documentElement.style.overflow = 'hidden'; transita(); const dur = S.tr?.dur ?? 0;
     const troca = () => { if (S.painel !== i) return; miolo.innerHTML = conteudo(U[i]); miolo.scrollTop = 0; $('.ant').innerHTML = i ? 'Anterior<span> na rota</span>' + rotulo(i - 1) : ''; $('.ant').disabled = !i; $('.prox').innerHTML = i < N - 1 ? 'Próxima<span> na rota</span>' + rotulo(i + 1) : ''; $('.prox').disabled = i === N - 1; painel.hidden = false; void painel.offsetWidth; painel.classList.add('aberto'); const h = $('h2', miolo); ajusta(h, miolo.clientWidth * .74); };
     palco.esconde(); clearTimeout(S.tPalco); S.tPalco = setTimeout(() => S.painel === i && palco.abre(U[i].s.toLowerCase(), () => { const p = pinos.P[i]; return [p.sx || W * (alto ? .5 : .295), (p.sy || H * (alto ? .26 : .42)) - 14]; }), CALMO ? 0 : Math.max(250, dur * 1000 - 420));
     B.classList.add('painel'); if (jaAberto) { gsap.to(miolo, { autoAlpha: 0, duration: .18, onComplete: () => { troca(); gsap.to(miolo, { autoAlpha: 1, duration: .4 }); } }); } else setTimeout(() => { troca(); $('.fechar', painel).focus({ preventScroll: true }); }, CALMO ? 0 : clamp(dur - .75, .05, 2.6) * 1000);
@@ -110,8 +110,9 @@ async function iniciar() {
 
   // ---------- mapa inteiro ----------
   const solta = () => { document.documentElement.style.overflow = ''; lenis?.start(); }, bInteiro = $('.inteiro'), rotulaInteiro = (a, b) => { $('span', bInteiro).innerHTML = `${a}<i> ${b}</i>`; bInteiro.setAttribute('aria-label', `${a} ${b}`); }, tipos = $('.tipos'); rotulaInteiro('Mapa', 'inteiro');
-  function entraGeral() { if (geral.a || S.painel >= 0) return; para(); fechaIndice(); geral.entra(V.geral, S.e.rota || 0); lenis?.stop(); document.documentElement.style.overflow = 'hidden'; B.classList.add('geral'); rotulaInteiro('Voltar', 'à viagem'); transita(); }
-  function saiGeral(voa = true) { if (!geral.a) return; geral.sai(); solta(); B.classList.remove('geral'); rotulaInteiro('Mapa', 'inteiro'); S.cenaI = null; if (voa) { vaiQ(S.q); transita(); } }
+  // aberto pela tela inicial, o mapa devolve à tela inicial; depois de abrir uma universidade, devolve à viagem naquele ponto
+  function entraGeral() { if (geral.a || S.painel >= 0) return; para(); fechaIndice(); S.doInicio = S.cena === 'abertura'; S.intro = 1; geral.entra(V.geral, S.e.rota || 0); lenis?.stop(); document.documentElement.style.overflow = 'hidden'; B.classList.add('geral'); rotulaInteiro('Voltar', S.doInicio ? 'ao início' : 'à viagem'); transita(); if (S.doInicio) setTimeout(() => geral.a && bInteiro.focus({ preventScroll: true }), 120); }
+  function saiGeral(voa = true) { if (!geral.a) return; const ini = S.doInicio; S.doInicio = false; geral.sai(); solta(); if (ini && voa) setTimeout(() => $('.livre').focus({ preventScroll: true }), 120); B.classList.remove('geral'); rotulaInteiro('Mapa', 'inteiro'); S.cenaI = null; if (voa) { vaiQ(S.q); transita(); } }
   bInteiro.addEventListener('click', () => geral.a ? saiGeral() : entraGeral()); $('.lupa').addEventListener('click', e => { const b = e.target.closest('[data-z]'); if (b) geral.a && geral.zoom(+b.dataset.z); });
   tipos.innerHTML = Object.entries(TIPO).map(([t, n]) => `<button type="button" data-t="${t}" aria-pressed="true"><i class="forma ${t}"></i>${n === 'Federal' ? 'Federais' : n === 'Estadual' ? 'Estaduais' : 'Municipais'} <b>${U.filter(u => u.t === t).length}</b></button>`).join(''); const esconde = new Set();
   tipos.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; const t = b.dataset.t; esconde.has(t) ? esconde.delete(t) : esconde.size < 2 && esconde.add(t); $$('[data-t]', tipos).forEach(x => x.setAttribute('aria-pressed', !esconde.has(x.dataset.t))); pinos.t = 0; });
@@ -134,12 +135,12 @@ async function iniciar() {
   addEventListener('keydown', e => {
     if ($('#fontes').open || e.altKey || e.ctrlKey || e.metaKey) return; const campo = /INPUT|TEXTAREA/.test(document.activeElement.tagName);
     if (e.key === 'Escape') { if (!indiceEl.hidden) { fechaIndice(); onde.focus(); } else if (S.painel >= 0) fechar(); else saiGeral(); return; } if (campo) return;
-    if (e.key === 'm' || e.key === 'M') { if (S.painel < 0 && (geral.a || S.cena === 'viagem')) geral.a ? saiGeral() : entraGeral(); return; }
+    if (e.key === 'm' || e.key === 'M') { if (S.painel < 0 && (geral.a || S.cena === 'viagem' || S.cena === 'abertura')) geral.a ? saiGeral() : entraGeral(); return; }
     if (geral.vivo) { const s = { ArrowLeft: [90, 0], ArrowRight: [-90, 0], ArrowUp: [0, 90], ArrowDown: [0, -90] }[e.key]; if (s) { e.preventDefault(); geral.arrasta(...s); } else if (e.key === '+' || e.key === '=') geral.zoom(.7); else if (e.key === '-') geral.zoom(1.43); return; }
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const d = e.key === 'ArrowRight' ? 1 : -1, i = S.painel >= 0 ? S.painel : S.i, j = i < 0 ? (S.q > V.total / 2 ? N - 1 : 0) : i + d; if (j < 0 || j >= N) return; e.preventDefault(); S.painel >= 0 ? abrir(j) : irPara(j); }
     else if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(e.key)) para();
   });
-  $('.comecar').addEventListener('click', () => suaveQ((fim('escala').ini + fim('escala').fim) / 2, 2.4)); $('.denovo').addEventListener('click', () => { vaiQ(0); transita(2.6); });
+  $('.livre').addEventListener('click', entraGeral); $('.comecar').addEventListener('click', () => suaveQ((fim('escala').ini + fim('escala').fim) / 2, 2.4)); $('.denovo').addEventListener('click', () => { vaiQ(0); transita(2.6); });
   $('.marca').addEventListener('click', e => { e.preventDefault(); if (S.painel >= 0) fechar(); saiGeral(false); para(); vaiQ(0); transita(2.6); });
   $$('.fontes-abrir').forEach(b => b.addEventListener('click', () => { fechaIndice(); $('#fontes').showModal(); })); $('#fontes').addEventListener('click', e => e.target.id === 'fontes' && e.target.close());
   $('.ficha .abrir').addEventListener('click', () => S.cab >= 0 && abrir(S.cab)); montaBusca(U, i => abrir(i));
@@ -176,7 +177,7 @@ async function iniciar() {
     let e; if (S.intro < 1) { S.intro = Math.min(1, S.intro + dt / 3); const k = clamp((S.intro - .12) / .88, 0, 1), s = eio(k), a = zenite(), b = V.em(S.q); e = { ...b }; for (const c of ['x', 'y', 'az', 'inc', 'ox', 'oy']) e[c] = lerp(a[c], b[c], s); e.D = a.D * (b.D / a.D) ** s; e.sobe = clamp(k * 1.25 - .15, 0, 1) ** 1.4; rel.u.uRevela.value = clamp(S.intro / .16, 0, 1); }
     else { if (geral.vivo) geral.passo(dt); let b = alvo(); if (CALMO && S.painel < 0 && b.tipo === 'voo' && !b.nome) { const i = b.t < .5 ? b.g.i : b.g.i + 1; b = V.em(V.meioParada(i)); } e = misturado(b, dt); e.sobe = 1; rel.u.uRevela.value = 1; }
     if (S.painel >= 0 && !CALMO && !S.tr) { S.giro = (S.giro || 0) + dt; e = { ...e, az: e.az + Math.sin(S.giro * .16) * 9 }; } else S.giro = 0;
-    S.e = { ...e }; px += (pxA - px) * (1 - Math.exp(-4 * dt)); py += (pyA - py) * (1 - Math.exp(-4 * dt)); e.az += px * 2.4; e.inc = clamp(e.inc - py * 1.6, 20, 89.9);
+    S.e = { ...e }; { const solto = geral.a ? 0 : 1, k = 1 - Math.exp(-4 * dt); px += (pxA * solto - px) * k; py += (pyA * solto - py) * k; } /* no mapa inteiro nada se mexe sob o mouse, para os pontos ficarem parados na hora do clique */ e.az += px * 2.4; e.inc = clamp(e.inc - py * 1.6, 20, 89.9);
 
     // cena e textos
     const c = S.painel >= 0 ? S.cena : geral.a ? 'geral' : S.tr && S.tr.t < .72 && S.cena !== 'abertura' && cenaDe(S.q) === 'viagem' ? S.cena === 'viagem' ? 'viagem' : 'transito' : S.intro < .82 ? 'carregando2' : cenaDe(S.q);
@@ -184,7 +185,7 @@ async function iniciar() {
     const ia = S.painel >= 0 ? S.painel : c === 'viagem' && !(S.tr && S.tr.t < .72) ? fichaDe(S.q) : -1; if (c === 'viagem' && S.painel < 0) mostra(ia, agora); else if (ficha.classList.contains('vista')) mostra(-1, agora);
     const ip = clamp(Math.round(e.rota), 0, N - 1); if (ip !== S.i || S.cenaI !== c) { S.i = c === 'viagem' || c === 'geral' || S.painel >= 0 ? ip : -1; S.cenaI = c; const u = U[ip], g = c === 'geral', a = g ? 'Brasil' : u.r, b = g ? 'Escolha um ponto para abrir' : UF[u.uf]; if (rNome.textContent !== a) rNome.textContent = a; if (eNome.textContent !== b) eNome.textContent = b; }
     const bp = (clamp(e.rota, 0, N - 1) / (N - 1)).toFixed(4); if (bp !== S.bp) { S.bp = bp; barra.style.transform = `scaleX(${bp})`; }
-    pinos.fora = c === 'geral' && S.painel < 0 ? esconde : null; pinos.marca(S.tr && S.tr.t < .6 ? -1 : c === 'geral' && S.painel < 0 ? ip : ia); if (ia >= 0 && ia !== pulso.i && !(S.tr && S.tr.t < .8)) { pulso = { i: ia, t: 0 }; if (ia < N - 1) { const p = V.P[ia + 1]; rel.adianta(p.x, p.y, p.D); } } else if (ia < 0) pulso.i = -1; pulso.t += dt;
+    pinos.fora = c === 'geral' && S.painel < 0 ? esconde : null; pinos.marca(S.tr && S.tr.t < .6 ? -1 : c === 'geral' && S.painel < 0 ? (S.doInicio ? -1 : ip) : ia); if (ia >= 0 && ia !== pulso.i && !(S.tr && S.tr.t < .8)) { pulso = { i: ia, t: 0 }; if (ia < N - 1) { const p = V.P[ia + 1]; rel.adianta(p.x, p.y, p.D); } } else if (ia < 0) pulso.i = -1; pulso.t += dt;
 
     // relevo
     const [fx, fy] = focoDe(e); tFoco -= dt; if (tFoco <= 0) { tFoco = .1; rel.foco(fx, fy, e.D); }

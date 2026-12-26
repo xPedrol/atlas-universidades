@@ -1,6 +1,6 @@
 # Atlas das Universidades Públicas: roteiro
 
-**Conceito em uma frase:** uma viagem do Oiapoque ao Chuí sobre um mapa em relevo do Brasil, passando pelas 116 universidades públicas.
+**Conceito em uma frase:** uma viagem de norte a sul do país sobre um mapa em relevo do Brasil, passando pelas 116 universidades públicas.
 
 **Objetivo da página:** fazer a pessoa descobrir e entender as universidades públicas do país.
 **Ação principal:** abrir uma universidade, pela busca, pelo mapa ou pela viagem.
@@ -73,8 +73,8 @@ Mapa 3D em tempo real (three.js) com altitude real. Maquetes 3D das principais. 
 |    /  ·   ·   · \__        (mapa em relevo, tela inteira,    |
 |    \__   ·  · ·  · \        visto de cima na diagonal)       |
 |       \  · ··  · __/                                         |
-|        \ ··· __/              DO OIAPOQUE                    |
-|        / · _/                 AO CHUÍ                        |
+|        \ ··· __/              UNIVERSIDADES DO BRASIL        |
+|        / · _/                 As 116 públicas, de norte a sul|
 |        \__/                   [ Busque por nome, sigla...  ] |
 +--------------------------------------------------------------+
 ```

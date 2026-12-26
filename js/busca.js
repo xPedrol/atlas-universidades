@@ -16,7 +16,7 @@ export function indexa(U) {
 }
 export function montaBusca(U, escolhe) {
   const $ = s => document.querySelector(s), campo = $('#campo'), lista = $('#achados'), limpar = $('.limpar'), acha = indexa(U); let R = [], sel = 0;
-  const linha = (i, k) => { const u = U[i]; return `<li id="r${k}" role="option" data-i="${i}" aria-selected="${k === sel}"><b><i class="forma ${u.t}"></i>${u.s}</b><span class="local">${u.m}, ${u.uf}</span><span class="inteiro">${u.n}</span></li>`; };
+  const linha = (i, k) => { const u = U[i]; return `<li id="r${k}" role="option" data-i="${i}" aria-selected="${k === sel}"><b><i class="forma ${u.t}"></i>${u.s}</b><span class="local">${u.m}, ${u.uf}</span><span class="extenso">${u.n}</span></li>`; };
   const abre = v => { lista.hidden = !v; campo.setAttribute('aria-expanded', v); if (!v) campo.removeAttribute('aria-activedescendant'); };
   const pinta = () => {
     const q = campo.value.trim(); limpar.hidden = !campo.value; if (!q) { R = []; abre(false); return; } R = acha(q).slice(0, 30); sel = 0;

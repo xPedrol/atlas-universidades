@@ -1,6 +1,6 @@
 # Atlas das Universidades Públicas do Brasil
 
-Mapa interativo em relevo com as 116 universidades públicas do Brasil. A rolagem percorre todas elas, do Oiapoque ao Chuí, e cada uma abre com os números do censo e o campus em 3D.
+Mapa interativo em relevo com as 116 universidades públicas do Brasil. A rolagem percorre todas elas, de norte a sul do país, e cada uma abre com os números do censo e o campus em 3D.
 
 **No ar:** https://xpedrol.github.io/atlas-universidades/
 

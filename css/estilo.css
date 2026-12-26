@@ -56,9 +56,7 @@ body[data-cena=abertura] .abertura .linha+.linha>span,body[data-cena=chegada] .c
 body[data-cena=abertura] .abertura p>span,body[data-cena=chegada] .chegada p>span{transition-delay:.16s}
 body[data-cena=abertura] .partida,body[data-cena=chegada] .acoes,body[data-cena=escala] .fonte,body[data-cena=viagem] .ficha.vista>button{opacity:1;transition:opacity .6s .15s}
 
-h1{--t-titulo:max(28px,min(3.1rem,2.6vw))}
 h1,.chegada h2{font:400 var(--t-titulo)/1.04 var(--romana);letter-spacing:.055em;text-transform:uppercase;text-wrap:nowrap}
-h1{line-height:1.16}
 .abertura{left:var(--x0);bottom:max(20px,1.6rem)}
 .abertura p{font-size:var(--t-med);color:var(--tinta-2);margin-top:1rem}
 .partida{display:flex;align-items:center;gap:max(14px,1.5rem);height:var(--lp);margin-top:calc(1.5rem + max(56px,4.6rem) + 1.3rem);white-space:nowrap}
@@ -202,7 +200,7 @@ body.sem3d .topo{position:static;padding:24px var(--m) 0;opacity:1}body.sem3d .b
   .busca:not(:focus-within) .limpar{display:none}
   .abertura{left:var(--m);right:var(--m);bottom:max(14px,env(safe-area-inset-bottom))}h1,.chegada h2{letter-spacing:.03em}
   .abertura p{font-size:max(18px,2rem);margin-top:.7rem;text-wrap:balance}
-  .partida{margin-top:86px;gap:16px}.comecar span{display:none}h1{--t-titulo:clamp(18px,min(6.2vw,5vh),54px)}
+  .partida{margin-top:86px;gap:16px}.comecar span{display:none}
   body[data-cena=abertura] .busca,body[data-cena=carregando] .busca{--h:54px;width:calc(100vw - var(--m)*2);transform:translateY(calc(100svh - 12px - 54px - 68px - env(safe-area-inset-bottom)))}
   .escala{top:auto;transform:none;bottom:max(18px,2.6rem)}.escala dl{gap:1rem}.escala dd{font-size:max(38px,5rem)}.escala dt{font-size:max(17px,1.8rem);margin-top:0}.fonte{margin-top:1.2rem}
   .ficha{left:var(--m);right:var(--m);bottom:calc(max(12px,env(safe-area-inset-bottom)) + 96px)}.ficha .nome{font-size:max(21px,2.5rem);margin-top:.3rem}.ficha .cidade{margin-top:.2rem}.ficha .abrir{margin-top:.9rem;min-height:48px}
@@ -226,7 +224,7 @@ body.sem3d .topo{position:static;padding:24px var(--m) 0;opacity:1}body.sem3d .b
 @media (max-height:520px) and (min-aspect-ratio:6/5) and (min-width:561px){
   :root{--x0:calc(100vw - var(--m) - var(--lb));--lb:min(310px,40vw);--t-titulo:32px;--t-sigla:52px;--t-sigla-2:44px;--t-nome:19px;--t-med:16px;--t-base:16px}
   .topo{top:12px}.marca{font-size:18px}.busca{top:8px;--h:44px;width:min(290px,38vw)}
-  .abertura p{margin-top:.5rem;text-wrap:balance}.partida{margin-top:94px;gap:16px}.comecar span{display:none}h1{--t-titulo:22px}
+  .abertura p{margin-top:.5rem;text-wrap:balance}.partida{margin-top:94px;gap:16px}.comecar span{display:none}
   .escala dl{gap:.8rem}.escala dd{font-size:34px}.escala dt{margin-top:0}.fonte{margin-top:.8rem;font-size:14px}
   .ficha{left:auto;right:var(--m);width:min(330px,42vw);bottom:14px}.ficha .nome{margin-top:.2rem}.ficha .cidade{margin-top:0}.ficha .abrir{margin-top:.6rem;min-height:44px}
   .guia{bottom:12px;gap:14px}.onde{width:176px}.regiao{font-size:18px;letter-spacing:.08em}.barra{margin-top:5px}.sozinho{width:46px;padding:0;justify-content:center;font-size:0;gap:0}.sozinho svg{width:22px;height:22px}
